@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-cyan: #22d3ee;
+  --color-brand-teal: #14b8a6;
+  --color-brand-blue: #3b82f6;
+  --color-brand-red: #ef4444;
+  --color-brand-orange: #f59e0b;
+  --color-bg-deep: #020617;
+  --color-bg-card: rgba(15, 23, 42, 0.7);
+  --color-bg-surface: #0f172a;
+  --color-text-dim: #94a3b8;
+  --color-border-light: rgba(255, 255, 255, 0.06);
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-deep text-slate-100 font-body antialiased selection:bg-brand-cyan/30;
+  }
+
+  /* Strategic Mesh Gradient Background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 0% 0%, rgba(34, 211, 238, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(20, 184, 166, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 1) 0%, rgba(2, 6, 23, 1) 100%);
+    z-index: -1;
+  }
+
+  /* Grid overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 64px 64px;
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.glass-card {
+  @apply bg-bg-card backdrop-blur-xl border border-border-light rounded-2xl shadow-glass transition-all duration-300;
+}
+
+.glass-card:hover {
+  @apply border-brand-cyan/20 bg-white/[0.03] -translate-y-1;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-cyan to-brand-teal;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  @apply w-1.5;
+}
+::-webkit-scrollbar-track {
+  @apply bg-bg-deep;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full hover:bg-brand-cyan/50;
+}
